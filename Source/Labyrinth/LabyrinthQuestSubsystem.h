@@ -54,8 +54,6 @@ public:
 	FOnQuestUpdated OnMissionTimeout;
 
 private:
-	friend class FQuestScenario;
-
 	UPROPERTY(Transient)
 	TMap<FGameplayTag, TObjectPtr<ULabyrinthQuestDefinition>> Definitions;
 

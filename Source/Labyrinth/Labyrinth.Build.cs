@@ -22,10 +22,5 @@ public class Labyrinth : ModuleRules
 		{
 			"AIModule"
 		});
-
-		if (Target.bBuildEditor)
-		{
-			PrivateDependencyModuleNames.AddRange(new string[] { "UnrealEd", "UMG" });
-		}
 	}
 }

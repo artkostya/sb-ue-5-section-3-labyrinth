@@ -118,9 +118,22 @@ void ULabyrinthQuestSubsystem::ResetQuests()
 
 void ULabyrinthQuestSubsystem::ReplayCompletedQuest(FGameplayTag QuestId)
 {
-	if (GetQuestState(QuestId).Status == ELabyrinthQuestState::Completed)
+	// Only replay a finished chain. A live successor still owns its progress and timer.
+	TArray<FGameplayTag> Finished;
+	for (FGameplayTag Id = QuestId; States.Contains(Id); Id = Definitions[Id]->NextQuestId)
 	{
-		States.Remove(QuestId);
+		if (States[Id].Status != ELabyrinthQuestState::Completed || Finished.Contains(Id))
+		{
+			return;
+		}
+		Finished.Add(Id);
+	}
+	for (const FGameplayTag Id : Finished)
+	{
+		States.Remove(Id);
+	}
+	if (!Finished.IsEmpty())
+	{
 		StartQuest(QuestId);
 	}
 }

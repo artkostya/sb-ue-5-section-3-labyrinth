@@ -10,9 +10,6 @@
 			"LoadingPhase": "Default"
 		}
 	],
-	"AdditionalPluginDirectories": [
-		"../../../../../Unreal Plugins"
-	],
 	"Plugins": [
 		{
 			"Name": "ModelingToolsEditorMode",
@@ -23,10 +20,6 @@
 		},
 		{
 			"Name": "GameplayAbilities",
-			"Enabled": true
-		},
-		{
-			"Name": "BlueprintEdit",
 			"Enabled": true
 		},
 		{
